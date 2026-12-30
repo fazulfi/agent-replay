@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="referrer" content="no-referrer">
+    <title>Agent Replay</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Agent Replay home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>Agent Replay</span>
+        </a>
+        <div class="workspace-context" id="workspace-context" hidden>
+          <span class="workspace-path" id="workspace-path"></span>
+          <span class="context-divider" aria-hidden="true"></span>
+          <span class="integrity" id="integrity-status"></span>
+        </div>
+        <div class="topbar-actions">
+          <button class="button button-quiet" id="theme-toggle" type="button">Dark mode</button>
+          <button class="button button-quiet" id="refresh-button" type="button" hidden>Refresh</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="auth-view" id="auth-view" aria-labelledby="auth-title">
+          <div class="auth-panel">
+            <p class="eyebrow">Local workspace timeline</p>
+            <h1 id="auth-title">Open the link from Agent Replay.</h1>
+            <p class="auth-copy">This page accepts a single-use code from the URL fragment. The code is removed from the address bar after it is exchanged for a local session.</p>
+            <p class="status-message" id="auth-message" role="status">Checking the local session…</p>
+            <button class="button button-secondary" id="auth-retry" type="button" hidden>Try again</button>
+          </div>
+        </section>
+
+        <section class="workspace-view" id="workspace-view" aria-label="Replay workspace" hidden>
+          <aside class="timeline-panel" aria-labelledby="timeline-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Workspace history</p>
+                <h2 id="timeline-heading">Timeline</h2>
+              </div>
+              <span class="count-label" id="checkpoint-count">0</span>
+            </div>
+            <div class="timeline-state" id="timeline-state" role="status">Loading checkpoints…</div>
+            <ol class="timeline-list" id="timeline-list" aria-label="Checkpoints"></ol>
+          </aside>
+
+          <section class="detail-panel" aria-label="File details">
+            <div class="detail-state" id="detail-empty">
+              <p class="eyebrow">One file at a time</p>
+              <h2 id="detail-heading">Select a checkpoint.</h2>
+              <p id="detail-empty-copy">Choose a checkpoint to inspect its changed files. Restore always creates a safety checkpoint first.</p>
+            </div>
+
+            <div class="detail-state" id="checkpoint-empty" hidden>
+              <p class="eyebrow">Checkpoint</p>
+              <h2 id="checkpoint-empty-title">No file details.</h2>
+              <p id="checkpoint-empty-copy">This checkpoint has no inspectable file changes.</p>
+              <div class="checkpoint-files" id="checkpoint-files"></div>
+            </div>
+
+            <div class="detail-state" id="detail-loading" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <p>Loading file diff…</p>
+            </div>
+
+            <div class="detail-state detail-error-state" id="detail-error" hidden>
+              <p class="eyebrow">Could not load this file</p>
+              <h2>Diff unavailable.</h2>
+              <p id="detail-error-message"></p>
+              <div class="state-actions">
+                <button class="button button-secondary" id="detail-retry" type="button">Try again</button>
+                <button class="button button-quiet" id="detail-back" type="button">Back to checkpoint</button>
+              </div>
+            </div>
+
+            <div class="detail-state redacted-state" id="redacted-view" hidden>
+              <span class="state-symbol" aria-hidden="true">×</span>
+              <p class="eyebrow">Redacted</p>
+              <h2>This file is not restorable.</h2>
+              <p id="redacted-copy">Sensitive content is excluded from Agent Replay. No file content is shown here.</p>
+              <button class="button button-secondary" id="redacted-back" type="button">Back to checkpoint</button>
+            </div>
+
+            <article class="diff-view" id="diff-view" hidden>
+              <header class="diff-header">
+                <div class="diff-heading-group">
+                  <p class="eyebrow" id="diff-checkpoint-label">Checkpoint</p>
+                  <h2 id="diff-path" class="diff-path"></h2>
+                  <div class="badge-row" id="diff-badges"></div>
+                </div>
+                <div class="diff-header-actions">
+                  <label class="file-select-label" for="file-select">Changed file</label>
+                  <select class="file-select" id="file-select"></select>
+                </div>
+              </header>
+
+              <div class="diff-summary" id="diff-summary"></div>
+
+              <div class="diff-toolbar">
+                <div class="segmented-control" role="group" aria-label="Diff view">
+                  <button class="segment is-active" type="button" data-diff-view="unified" aria-pressed="true">Unified</button>
+                  <button class="segment" type="button" data-diff-view="before" aria-pressed="false">Before</button>
+                  <button class="segment" type="button" data-diff-view="after" aria-pressed="false">After</button>
+                </div>
+                <span class="diff-mode-label" id="diff-mode-label">Text only</span>
+              </div>
+
+              <div class="diff-scroll" id="diff-scroll" tabindex="0" aria-label="File diff content">
+                <pre class="diff-content" id="diff-content"></pre>
+              </div>
+
+              <footer class="diff-footer">
+                <div class="diff-footer-copy">
+                  <strong>Restore this file</strong>
+                  <span id="restore-hint">Replaces the current file with the checkpoint version.</span>
+                </div>
+                <button class="button button-danger" id="open-restore" type="button">Review restore…</button>
+              </footer>
+            </article>
+          </section>
+        </section>
+      </main>
+
+      <footer class="statusbar">
+        <span><span class="status-dot" aria-hidden="true"></span>Local only · 127.0.0.1</span>
+        <span id="session-status">No active session</span>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="restore-dialog" id="restore-dialog" role="dialog" aria-modal="true" aria-labelledby="restore-title" aria-describedby="restore-description">
+        <header class="dialog-header">
+          <div>
+            <p class="eyebrow">Destructive action</p>
+            <h2 id="restore-title">Restore this file?</h2>
+          </div>
+          <button class="icon-button" id="dialog-close" type="button" aria-label="Close restore dialog">×</button>
+        </header>
+
+        <div class="dialog-body" id="dialog-body">
+          <p id="restore-description">The current file will be replaced with the selected checkpoint version. A safety checkpoint is created and verified before any change is made.</p>
+          <dl class="restore-facts">
+            <div><dt>File</dt><dd><code id="dialog-path"></code></dd></div>
+            <div><dt>Checkpoint</dt><dd id="dialog-checkpoint"></dd></div>
+            <div><dt>Workspace</dt><dd><code id="dialog-workspace"></code></dd></div>
+            <div><dt>Operation</dt><dd id="dialog-operation"></dd></div>
+            <div><dt>Conflict check</dt><dd id="dialog-conflict"></dd></div>
+            <div><dt>Safety checkpoint</dt><dd id="dialog-safety">Created and verified before restore</dd></div>
+          </dl>
+          <div class="dialog-notice" id="dialog-notice" hidden>
+            <strong id="dialog-notice-title"></strong>
+            <p id="dialog-notice-copy"></p>
+          </div>
+        </div>
+
+        <footer class="dialog-footer" id="dialog-footer">
+          <span class="dialog-footer-note" id="dialog-footer-note">No force restore is available.</span>
+          <div class="dialog-actions">
+            <button class="button button-secondary" id="restore-cancel" type="button">Cancel</button>
+            <button class="button button-danger" id="restore-confirm" type="button">Restore file</button>
+          </div>
+        </footer>
+      </section>
+    </div>
+
+    <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

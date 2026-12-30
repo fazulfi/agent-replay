@@ -1,0 +1,9 @@
+node_modules/
+server/dist/
+release/
+coverage/
+.agent-replay/
+.playwright-mcp/
+.stepcode/
+*.log
+.DS_Store

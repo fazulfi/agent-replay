@@ -1,0 +1,22 @@
+{
+  "id": "agent-replay",
+  "name": "Agent Replay",
+  "description": "Workspace timeline and selective restore for Step 5 agents. Step 5 creates checkpoints, explains diffs, and restores one file after confirmation.",
+  "version": "0.1.0",
+  "skills": [
+    "skills"
+  ],
+  "commands": [
+    "commands"
+  ],
+  "mcpServers": {
+    "agent-replay": {
+      "command": "node",
+      "args": [
+        "server/dist/index.mjs"
+      ],
+      "startup_timeout_sec": 30,
+      "tool_timeout_sec": 300
+    }
+  }
+}

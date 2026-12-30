@@ -5,11 +5,15 @@ Video demo StepUp Hackathon untuk Agent Replay.
 ## Output
 
 - File: `out/agent-replay-demo.mp4`
+- Narrated file: `../release/agent-replay-demo-narrated.mp4`
 - Duration: 112 seconds
 - Resolution: 1920×1080
 - Frame rate: 30 fps
 - Codec: H.264 / yuv420p
 - Audio: none; English captions are burned into the video
+
+The narrated version uses the local Windows voice `Microsoft Zira Desktop`
+(en-US). See [narration/README.md](narration/README.md).
 
 ## Commands
 

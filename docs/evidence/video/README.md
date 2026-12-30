@@ -12,6 +12,21 @@
 - Pixel format: yuv420p
 - Audio: none; English captions are burned in
 
+## Narrated version
+
+- File: `release/agent-replay-demo-narrated.mp4`
+- Size: 15,635,458 bytes
+- SHA-256: `95b7009811366a6aaea99563f7587eac2cae97d4030edd9e544fb9ac005b8497`
+- Duration: 112 seconds
+- Audio: AAC, 48 kHz, stereo
+- Voice: Microsoft Zira Desktop (en-US), local Windows TTS
+- Peak: -1.41 dBFS
+- RMS: -18.03 dBFS
+- Clipped samples: 0
+
+`silencedetect` confirmed narration in every scene. Decoded per-scene RMS levels
+were all above -21 dBFS, with no silent scene.
+
 ## Validation
 
 `ffprobe` confirmed duration, resolution, frame rate, codec, and frame count.

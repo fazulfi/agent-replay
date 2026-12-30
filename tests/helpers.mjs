@@ -9,7 +9,8 @@ export const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 export const testKey = Buffer.alloc(32, 7).toString('base64');
 
 export async function tempRoot(t, beforeCleanup = async () => {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'agent-replay-test-'));
+  const created = await fs.mkdtemp(path.join(os.tmpdir(), 'agent-replay-test-'));
+  const root = await fs.realpath(created);
   t.after(async () => {
     await beforeCleanup();
     await fs.rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 });

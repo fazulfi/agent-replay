@@ -14,22 +14,22 @@ import evidence. No secrets or private workspace content are stored here.
 
 ## Validation status
 
-| Item              | Status  | Evidence                                                                  |
-| ----------------- | ------- | ------------------------------------------------------------------------- |
-| Install           | PASS    | `npm install` completed; 0 vulnerabilities                                |
-| Build             | PASS    | `npm run build`; `server/dist/index.mjs` about 1.4 MB                     |
-| Tests             | PASS    | `npm test`; 51 passed, 0 failed                                           |
-| Smoke             | PASS    | `npm run smoke`; six tools, begin/checkpoint/status/diff/restore verified |
-| Package           | PASS    | `npm run package`; ZIP and `SHA256SUMS` created                           |
-| Archive integrity | PASS    | 25 entries, one root, CRC ok, no `node_modules`/tests/`.git`              |
-| Clean import      | PASS    | Extracted into `.stepcode/plugins/agent-replay`; no `node_modules`        |
-| Step 5 E2E        | PASS    | Real `step -p --model step-5` trace completed begin through restore       |
-| Desktop UI        | PASS    | `ui/final-desktop.png`, `ui/final-restore-dialog.png`                     |
-| Narrow UI         | PASS    | `ui/final-narrow.png`                                                     |
-| Dark theme        | PASS    | `ui/after-dark-desktop.png`                                               |
-| Keyboard/dialog   | PASS    | Focus handoff and Escape verified with Playwright                         |
-| Security review   | PASS    | Read-only review; blocker/high findings remediated                        |
-| Demo video        | PENDING | Manual YouTube upload required before 2027-01-06 15:00 UTC                |
+| Item              | Status | Evidence                                                                  |
+| ----------------- | ------ | ------------------------------------------------------------------------- |
+| Install           | PASS   | `npm install` completed; 0 vulnerabilities                                |
+| Build             | PASS   | `npm run build`; `server/dist/index.mjs` about 1.4 MB                     |
+| Tests             | PASS   | `npm test`; 51 passed, 0 failed                                           |
+| Smoke             | PASS   | `npm run smoke`; six tools, begin/checkpoint/status/diff/restore verified |
+| Package           | PASS   | `npm run package`; ZIP and `SHA256SUMS` created                           |
+| Archive integrity | PASS   | 25 entries, one root, CRC ok, no `node_modules`/tests/`.git`              |
+| Clean import      | PASS   | Extracted into `.stepcode/plugins/agent-replay`; no `node_modules`        |
+| Step 5 E2E        | PASS   | Real `step -p --model step-5` trace completed begin through restore       |
+| Desktop UI        | PASS   | `ui/final-desktop.png`, `ui/final-restore-dialog.png`                     |
+| Narrow UI         | PASS   | `ui/final-narrow.png`                                                     |
+| Dark theme        | PASS   | `ui/after-dark-desktop.png`                                               |
+| Keyboard/dialog   | PASS   | Focus handoff and Escape verified with Playwright                         |
+| Security review   | PASS   | Read-only review; blocker/high findings remediated                        |
+| Demo video        | PASS   | `release/agent-replay-demo.mp4`; 112s, 1920×1080, H.264, English captions |
 
 ## Commands and results
 

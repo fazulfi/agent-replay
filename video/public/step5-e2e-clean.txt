@@ -1,0 +1,39 @@
+Step 5 clean-import E2E — 2026-12-30
+
+Environment:
+- Windows
+- Step Code 1.1.3
+- Node.js v24.14.1
+- Model: step/step-5
+- Plugin extracted to: <temp-workspace>/.stepcode/plugins/agent-replay
+- node_modules: absent
+
+Command shape:
+step -C <temp-workspace> -p --model step-5 --thinking low --approve \
+  --approval-mode auto --non-interactive-approval allow \
+  --exclude-tools bash,powershell --no-session \
+  --mode json --include-live-events "<exact workflow prompt>"
+
+Observed tool sequence:
+1. agent-replay__agent-replay__replay_begin
+2. write_file(greeting.txt)
+3. agent-replay__agent-replay__replay_checkpoint
+4. agent-replay__agent-replay__replay_status
+5. agent-replay__agent-replay__replay_diff
+6. agent-replay__agent-replay__replay_restore
+7. read_file(greeting.txt)
+8. agent-replay__agent-replay__replay_status
+
+Result:
+- Begin: recording
+- Checkpoint: checkpointed
+- Status integrity: ok
+- Diff: restorable
+- Restore: restored
+- First restore attempt used the before-snapshot and returned NOT_FOUND.
+- Step 5 corrected to the after-checkpoint snapshot; restore succeeded.
+- Final content: Hello from Agent Replay!
+- Before hash:   c31d5bfda3147a2d619c4bdcb5ba1c4f49316a9ea753bed8c4902869ee5ba0b7
+- Bad-edit hash: d5e4b9c0984d58412b59d6da10239708719e58a24d389ad7d3ecda0639ef9397
+- Restored hash: c31d5bfda3147a2d619c4bdcb5ba1c4f49316a9ea753bed8c4902869ee5ba0b7
+- Network: not used

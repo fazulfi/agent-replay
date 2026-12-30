@@ -15,17 +15,27 @@
 ## Narrated version
 
 - File: `release/agent-replay-demo-narrated.mp4`
-- Size: 15,635,458 bytes
-- SHA-256: `95b7009811366a6aaea99563f7587eac2cae97d4030edd9e544fb9ac005b8497`
+- StepFun-specific render: `release/agent-replay-demo-stepfun-tts.mp4`
+- Size: 15,876,378 bytes
+- SHA-256: `f393daa7261de4acdce5c375b167c87f2eeb7dad891c7ec28a5135a937d3daae`
 - Duration: 112 seconds
-- Audio: AAC, 48 kHz, stereo
-- Voice: Microsoft Zira Desktop (en-US), local Windows TTS
-- Peak: -1.41 dBFS
-- RMS: -18.03 dBFS
+- Video: H.264, 1920×1080, 30 fps; copied unchanged from the validated base
+- Audio: AAC, 48 kHz, stereo, 141 kb/s
+- Voice: StepFun StepAudio 3 TTS, `vibrant-youth`, through Step Plan
+- Integrated loudness: -15.91 LUFS
+- True peak: -1.42 dBTP
+- Loudness range: 7.2 LU
+- Sample peak: -1.44 dBFS
+- RMS: -20.29 dBFS
 - Clipped samples: 0
 
-`silencedetect` confirmed narration in every scene. Decoded per-scene RMS levels
-were all above -21 dBFS, with no silent scene.
+`silencedetect` confirmed narration in every scene. The detected narration
+windows were 0.00–5.88, 8.16–19.07, 20.16–33.46, 42.14–51.61, 62.19–78.44,
+86.19–98.58, and 100.15–109.66 seconds. Decoded per-scene RMS levels ranged from
+-23.14 to -16.97 dBFS, with no silent scene.
+
+The audio decoded successfully to PCM for waveform analysis. `ffprobe` confirmed
+both streams and the 112-second duration.
 
 ## Validation
 
@@ -33,8 +43,11 @@ were all above -21 dBFS, with no silent scene.
 Frames extracted at 2, 10, 25, 45, 70, 90, and 105 seconds were visually
 inspected and matched the intended scenes.
 
-## Pending
+## YouTube submission
 
-Upload the MP4 to YouTube as public or unlisted, verify playback while signed
-out, then place the link near the top of the repository README before 2027-01-06
-15:00 UTC.
+- URL: [NN6EhQJI5ww](https://youtu.be/NN6EhQJI5ww)
+- Title: Agent Replay — Undo One File, Not Your Whole Workspace | StepUp
+  Hackathon 2026
+- Channel: FaZulfi M
+- YouTube oEmbed confirmed the video is publicly accessible on 2026-12-30.
+- Thumbnail: `release/agent-replay-thumbnail.png`, 1280×720 PNG, 88,732 bytes.

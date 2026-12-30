@@ -8,7 +8,8 @@
 - AR-006 — DONE: Step 5 skill dan command `/replay`.
 - AR-007 — DONE: bundle ZIP + SHA256SUMS dan clean import.
 - AR-008 — DONE: E2E, review keamanan/UI, dan bukti runtime.
-- AR-009 — PENDING: upload video YouTube dan tempel link di README.
+- AR-009 — DONE: video YouTube tersedia di
+  [NN6EhQJI5ww](https://youtu.be/NN6EhQJI5ww) dan link sudah dipasang di README.
 
 ## Urutan
 

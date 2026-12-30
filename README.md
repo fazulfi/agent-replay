@@ -7,9 +7,9 @@ file only after explicit user confirmation.
 
 ## Demo video
 
-Demo upload is pending. Replace this section with the YouTube walkthrough link
-before **2027-01-06 15:00 UTC**. The video must be public or unlisted, at most
-three minutes, with English narration or captions.
+Watch [Agent Replay — Undo One File, Not Your Whole
+Workspace](https://youtu.be/NN6EhQJI5ww) on YouTube. The 112-second walkthrough
+uses actual Step 5 trace data and product screenshots with English narration.
 
 ## Hackathon fit
 
